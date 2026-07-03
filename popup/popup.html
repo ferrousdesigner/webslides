@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSlides</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="ws-header">
+      <div class="ws-brand">
+        <span class="ws-brand-mark" id="ws-brand-mark"></span>
+        <span class="ws-brand-name">WebSlides</span>
+      </div>
+      <button id="ws-new" class="ws-btn ws-btn-primary ws-btn-sm">
+        <span class="ws-ico" data-ico="plus"></span> New
+      </button>
+    </header>
+
+    <main class="ws-main">
+      <ul id="ws-deck-list" class="ws-deck-list"></ul>
+      <div id="ws-empty" class="ws-empty" hidden>
+        <span class="ws-empty-ico" data-ico="stack"></span>
+        <p class="ws-empty-title">No decks yet</p>
+        <p class="ws-empty-sub">Create a deck, add some slides, then run it on any website.</p>
+        <button id="ws-empty-new" class="ws-btn ws-btn-primary">
+          <span class="ws-ico" data-ico="plus"></span> Create your first deck
+        </button>
+      </div>
+    </main>
+
+    <div id="ws-toast" class="ws-toast" hidden></div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/icons.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebSlides — Editor</title>
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <header class="ed-topbar">
+      <div class="ed-brand"><span class="ed-logo" data-ico="stack"></span> WebSlides</div>
+      <input id="ed-deck-name" class="ed-deck-name" placeholder="Deck name" />
+
+      <label class="ed-accent-field" title="Accent color for this deck's buttons">
+        <span class="ed-accent-swatch" id="ed-accent-swatch"></span>
+        <input id="ed-accent" type="color" class="ed-accent-input" value="#2563eb" />
+      </label>
+
+      <div class="ed-timer-field" title="Countdown timer shown in the overlay">
+        <span class="ed-timer-icon" data-ico="clock"></span>
+        <input id="ed-timer" class="ed-timer-input" placeholder="mm:ss" />
+      </div>
+      <div class="ed-topbar-actions">
+        <span id="ed-status" class="ed-status"></span>
+        <button id="ed-import" class="ed-btn"><span class="ed-ico" data-ico="upload"></span> Import</button>
+        <button id="ed-save" class="ed-btn ed-btn-primary"><span class="ed-ico" data-ico="save"></span> Save</button>
+      </div>
+    </header>
+
+    <div class="ed-layout">
+      <!-- Slide list -->
+      <aside class="ed-sidebar">
+        <div class="ed-sidebar-head">
+          <span>Slides</span>
+          <button id="ed-add-slide" class="ed-btn ed-btn-ghost ed-btn-sm"><span class="ed-ico" data-ico="plus"></span> Add</button>
+        </div>
+        <ul id="ed-slide-list" class="ed-slide-list"></ul>
+      </aside>
+
+      <!-- Edit form -->
+      <main class="ed-form">
+        <div class="ed-form-head">
+          <h2 id="ed-form-title">Slide 1</h2>
+          <button id="ed-delete-slide" class="ed-btn ed-btn-danger ed-btn-sm"><span class="ed-ico" data-ico="trash"></span> Delete slide</button>
+        </div>
+
+        <p id="ed-cover-hint" class="ed-hint" hidden>
+          ★ This is the <strong>cover</strong> — a fullscreen title screen with a
+          <strong>Start</strong> button and no timer or navigation. Add a CTA below to
+          rename the Start button (its URL is ignored on the cover).
+        </p>
+
+        <label class="ed-field">
+          <span class="ed-label">Title</span>
+          <input id="ed-title" class="ed-input" placeholder="e.g. Meet your new dashboard" />
+        </label>
+
+        <label class="ed-field">
+          <span class="ed-label">Description</span>
+          <textarea id="ed-desc" class="ed-input ed-textarea" rows="5"
+            placeholder="Describe the feature. Line breaks are preserved."></textarea>
+        </label>
+
+        <div class="ed-field">
+          <div class="ed-label-row">
+            <span class="ed-label">Call-to-action buttons</span>
+            <button id="ed-add-cta" class="ed-btn ed-btn-ghost ed-btn-sm"><span class="ed-ico" data-ico="plus"></span> Add CTA</button>
+          </div>
+          <div id="ed-cta-list" class="ed-cta-list"></div>
+        </div>
+      </main>
+
+      <!-- Live preview -->
+      <section class="ed-preview">
+        <div class="ed-preview-label">Preview</div>
+        <div class="ed-preview-stage">
+          <div class="ed-preview-panel">
+            <div class="pv-timer"><span class="pv-timer-dot"></span> <span id="pv-timer-text">5:00</span></div>
+            <h1 id="pv-title" class="pv-title"></h1>
+            <p id="pv-desc" class="pv-desc"></p>
+            <div id="pv-ctas" class="pv-ctas"></div>
+            <div class="pv-footer">
+              <span class="pv-nav">&larr; Previous</span>
+              <span id="pv-counter" class="pv-counter"></span>
+              <span class="pv-nav">Next &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Import modal -->
+    <div id="ed-import-modal" class="ed-modal" hidden>
+      <div class="ed-modal-backdrop" data-close></div>
+      <div class="ed-modal-card" role="dialog" aria-modal="true" aria-label="Import slides">
+        <div class="ed-modal-head">
+          <h3>Import slides</h3>
+          <button class="ed-btn-icon" data-close title="Close"><span class="ed-ico" data-ico="close"></span></button>
+        </div>
+
+        <div class="ed-modal-body">
+          <div class="ed-seg">
+            <label><input type="radio" name="ed-import-mode" value="append" checked /> Append to this deck</label>
+            <label><input type="radio" name="ed-import-mode" value="replace" /> Replace all slides</label>
+          </div>
+
+          <div class="ed-field">
+            <label class="ed-label" for="ed-import-file">Choose a file (.json or .csv)</label>
+            <input id="ed-import-file" type="file" accept=".json,.csv,application/json,text/csv" class="ed-input" />
+          </div>
+
+          <div class="ed-or">— or paste below —</div>
+
+          <div class="ed-field">
+            <textarea id="ed-import-text" class="ed-input ed-textarea" rows="8"
+              placeholder='JSON: [{"title":"Hi","description":"...","ctas":[{"label":"Docs","url":"https://…"}]}]&#10;&#10;CSV: title,description,cta1_label,cta1_url&#10;"Welcome","Intro text","Get started","https://…"'></textarea>
+          </div>
+
+          <details class="ed-help">
+            <summary>Accepted formats</summary>
+            <p><strong>JSON</strong> — either an array of slides, or a full deck object:</p>
+            <pre>[
+  { "title": "Welcome", "description": "Intro",
+    "ctas": [{ "label": "Docs", "url": "https://example.com" }] }
+]</pre>
+            <p><strong>CSV</strong> — a header row is required. Recognized columns:
+              <code>title</code>, <code>description</code>, and CTA pairs
+              <code>cta1_label</code>/<code>cta1_url</code>, <code>cta2_label</code>/<code>cta2_url</code>, …
+              (or a single <code>ctas</code> column formatted as
+              <code>Label|https://url ; Label2|https://url2</code>).</p>
+          </details>
+
+          <p id="ed-import-error" class="ed-import-error" hidden></p>
+        </div>
+
+        <div class="ed-modal-foot">
+          <button class="ed-btn" data-close>Cancel</button>
+          <button id="ed-import-confirm" class="ed-btn ed-btn-primary">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/icons.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

@@ -1,0 +1,246 @@
+:root {
+  --bg: #ffffff;
+  --fg: #14181f;
+  --muted: #6b7482;
+  --border: #eaedf2;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --surface: #f6f8fb;
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 372px;
+  max-height: 560px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 0;
+}
+
+/* Header */
+.ws-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #fbfcfe, #ffffff);
+}
+.ws-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ws-brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 15px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 4px 10px -3px rgba(37, 99, 235, 0.6);
+}
+.ws-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Main */
+.ws-main {
+  padding: 12px;
+  overflow-y: auto;
+}
+.ws-deck-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Deck card */
+.ws-deck {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px 14px 18px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 100ms ease;
+}
+.ws-deck::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--accent, var(--brand));
+}
+.ws-deck:hover {
+  border-color: #d7dde6;
+  box-shadow: 0 6px 20px -10px rgba(20, 24, 31, 0.25);
+  transform: translateY(-1px);
+}
+
+.ws-deck-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ws-deck-name {
+  font-size: 14.5px;
+  font-weight: 650;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.ws-deck-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.ws-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ws-meta-item .ws-ico {
+  font-size: 13px;
+}
+
+.ws-deck-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Buttons */
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--fg);
+  padding: 9px 13px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 90ms ease,
+    filter 150ms ease;
+}
+.ws-btn:hover {
+  background: var(--surface);
+}
+.ws-btn:active {
+  transform: translateY(1px);
+}
+.ws-btn-sm {
+  padding: 7px 11px;
+  font-size: 12.5px;
+}
+.ws-btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.ws-btn-primary:hover {
+  background: var(--brand-dark);
+}
+/* Run button tinted with the deck accent */
+.ws-btn-run {
+  flex: 1;
+  background: var(--accent, var(--brand));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -8px var(--accent, var(--brand));
+}
+.ws-btn-run:hover {
+  filter: brightness(0.93);
+  background: var(--accent, var(--brand));
+}
+.ws-btn-edit {
+  flex: 0 0 auto;
+}
+.ws-btn-icon {
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: #fff;
+  padding: 9px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+.ws-btn-icon:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+.ws-btn-icon.danger:hover {
+  color: var(--danger);
+  border-color: #f2c9c9;
+  background: #fef4f4;
+}
+
+/* Empty state */
+.ws-empty {
+  text-align: center;
+  padding: 40px 22px 32px;
+}
+.ws-empty-ico {
+  display: inline-flex;
+  font-size: 34px;
+  color: #c3ccdb;
+  margin-bottom: 12px;
+}
+.ws-empty-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.ws-empty-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 6px 0 18px;
+  line-height: 1.5;
+}
+
+/* Toast */
+.ws-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: #14181f;
+  color: #fff;
+  font-size: 12.5px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  max-width: 90%;
+  text-align: center;
+}
